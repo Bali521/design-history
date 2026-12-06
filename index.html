@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计史知识库｜纽约世博会</title>
+<style>
+:root{color-scheme:light;--ink:#162a39;--soft:#45606f;--line:#d9e2e2;--accent:#146457}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}header{background:#122333;color:white;padding:46px max(5vw,22px)}header h1{font-size:clamp(29px,5vw,52px);line-height:1.19;margin:10px 0 16px}header p{margin:.4rem 0;color:#cddbe4}.kicker{color:#87dcc3;font-weight:bold;letter-spacing:.13em}main{max-width:1140px;margin:auto;padding:26px 22px 60px}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 24px}label{font-weight:650}input,select,button{font:inherit;color:var(--ink);background:white;border:1px solid #aabfc0;border-radius:7px;padding:7px 10px}button{cursor:pointer}button:hover{background:#effbf6}button:focus-visible,a:focus-visible{outline:3px solid #1b7c6d}.grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(300px,1.55fr);gap:18px}.list,.detail,.figure{background:white;border:1px solid var(--line);border-radius:12px;padding:19px}.list{max-height:780px;overflow:auto}.list button{display:block;text-align:left;width:100%;margin:7px 0}.list button[aria-current=true]{background:#d7f3ea;border-color:#146457}h2,h3{line-height:1.25}.sub{font-size:.89rem;color:var(--soft)}a{color:var(--accent)}.edge{border-top:1px solid var(--line);padding:11px 0}.edge button{padding:3px 7px}.figure{margin-bottom:20px}.figure img{width:100%;display:block;border-radius:8px}.legend{display:flex;gap:8px;flex-wrap:wrap}svg{width:100%;height:auto}svg text{font-size:13px;fill:#162a39;text-anchor:middle;pointer-events:none}svg a:focus-visible rect{stroke:#04755a;stroke-width:4}svg line{stroke:#688390;stroke-width:1.3}svg .dashed{stroke-dasharray:5 4}svg rect{fill:#e5f4ed;stroke:#47887f}svg .focus{fill:#bcebdc;stroke-width:2}.svgwrap{overflow:auto}svg{min-width:480px}@media(max-width:730px){.grid{grid-template-columns:1fr}.list{max-height:350px}}
+</style>
+<header><div class=kicker>设计史 / 专题 01</div><h1>把未来做成可参观的空间</h1><p>1939–1940 纽约世界博览会：民主城市、Futurama 与芬兰馆</p><p id="stats"></p></header>
+<main>
+<div class="figure"><img alt="三种展项的比较：主题馆与企业展项采用缩尺城市；芬兰馆以木墙和照片分组" src="figures/01-comparison.svg"></div>
+<label for="q">检索知识库</label>
+<div class="controls"><input id="q" type="search" placeholder="例如：灯具、盖迪斯、97.1943" aria-label="关键词"><select aria-label="知识元类型" id="type"><option value="">所有类型</option></select><select aria-label="案例" id="group"><option value="">所有案例</option></select></div>
+<div class=grid><section class=list aria-label="搜索结果"><div class=sub id="count" aria-live="polite"></div><div id="list"></div></section><section class=detail id="detail" aria-label="知识元详情"></section></div>
+<p><a href="docs/建设报告.md">建设报告</a>　<a href="data/knowledge.json">JSON 数据</a>　<a href="data/units.csv">知识元 CSV</a>　<a href="data/relations.csv">关系 CSV</a>　<a href="figures/02-evidence.svg">证据链图</a></p>
+<noscript>需要启用 JavaScript 才能检索。也可直接打开 CSV 阅读。</noscript>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</html>

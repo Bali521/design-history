@@ -1,0 +1,48 @@
+---
+title: "环球书店设计部"
+name_en: Globo design department
+type: institution
+sub_type: institution
+sources:
+  - citation: "《世界设计史》第29章《拉丁美洲：古巴、墨西哥和巴西》，巴西书籍出版和设计"
+    location: "full.md L526"
+    evidence_ref:
+      doc_id: "第29章 拉丁美洲：古巴、墨西哥和巴西(1900—1939)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第29章 拉丁美洲：古巴、墨西哥和巴西/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: created_by
+    target: ../persons/ernst-zeuner.md
+    target_type: persons
+    note: "恩斯特·泽恩"
+    evidence_ref: "L526"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 泽恩到来后管理层在出版社内创立，指派泽恩主管，承接各种平面设计业务，指导许多年轻艺术家，30年代末作品达很高水平。
+
+**English:** Design department at Livraria do Globo.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「巴西书籍出版和设计」，full.md L526。
+
+## 关系
+
+- `created_by` → `ernst-zeuner`（L526）

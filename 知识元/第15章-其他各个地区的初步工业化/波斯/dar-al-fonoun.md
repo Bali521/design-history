@@ -1,0 +1,36 @@
+---
+title: "Dar-al Fonoun"
+name_en: Dar-al Fonoun
+type: institution
+sub_type: institution
+sources:
+  - citation: "《世界设计史》第15章《其他各个地区的初步工业化》，波斯"
+    location: "full.md L497"
+    evidence_ref:
+      doc_id: "第15章 其他各个地区的初步工业化"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史I_章节切分/第15章其他各个地区的初步工业化/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+---
+
+## 描述
+
+**中文：** 阿米尔·卡比尔建立的波斯第一所现代化大学。
+
+**English:** Dar-al Fonoun, first modern Persian university.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+| 地位 | 波斯第一所现代化大学 | L497 |
+
+## 来源语境
+
+- 本节「波斯」，full.md L497。

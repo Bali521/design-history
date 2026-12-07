@@ -1,0 +1,48 @@
+---
+title: "F4F野猫战斗机"
+name_en: F4F Wildcat
+type: work
+sub_type: work
+sources:
+  - citation: "《世界设计史》第37章《二战时期》，飞机设计"
+    location: "full.md L419"
+    evidence_ref:
+      doc_id: "第37章 二战时期(1939—1945)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第37章二战时期/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: creator_of
+    target: ../institutions/grumman.md
+    target_type: institutions
+    note: "格鲁曼飞机工程公司"
+    evidence_ref: "L419"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 格鲁曼生产，太平洋战场主要战斗机，速度不如三菱零式促使改进。
+
+**English:** Main Pacific theater fighter.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「飞机设计」，full.md L419。
+
+## 关系
+
+- `creator_of` → `grumman`（L419）

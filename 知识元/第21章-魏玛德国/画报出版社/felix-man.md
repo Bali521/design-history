@@ -1,0 +1,36 @@
+---
+title: "菲利克斯·曼"
+name_en: Felix Man
+type: person
+sub_type: person
+sources:
+  - citation: "《世界设计史》第21章《魏玛德国》，画报出版社"
+    location: "full.md L447"
+    evidence_ref:
+      doc_id: "第21章 魏玛德国(1918—1933)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第21章魏玛德国/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+---
+
+## 描述
+
+**中文：** 1893—1985，为科尔夫及其他杂志工作的摄影记者之一。
+
+**English:** Photojournalist (1893-1985) working for Korf.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+| 生卒 | 1893—1985年 | L447 |
+
+## 来源语境
+
+- 本节「画报出版社」，full.md L447。

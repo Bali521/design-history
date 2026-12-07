@@ -1,0 +1,48 @@
+---
+title: "照国丸海轮装饰"
+name_en: Terukuni-maru ship decoration
+type: work
+sub_type: work
+sources:
+  - citation: "《世界设计史》第36章《亚洲：日本》，法国的影响"
+    location: "full.md L39"
+    evidence_ref:
+      doc_id: "第36章 亚洲：日本(1900—1937)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第36章亚洲：日本/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: creator_of
+    target: ../persons/matsuda-gonroku.md
+    target_type: persons
+    note: "松田冈"
+    evidence_ref: "L39"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 松田冈为其设计的大型日本海轮装饰，两个阳台门。
+
+**English:** Liner decoration by Matsuda.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「法国的影响」，full.md L39。
+
+## 关系
+
+- `creator_of` → `matsuda-gonroku`（L39）

@@ -1,0 +1,287 @@
+# my-agent 知识元类型注册表（第一步适配稿 / 机器可读镜像）
+# 来源与冲突说明见 知识元类型契约.md。本文件只编码三份要求文档中确实存在的内容。
+# 标注 pending_boundary_review 的项表示三份文档冲突或缺失，第四步审查前不裁决。
+
+version: "step1-adaptation"
+grounded_in:
+  - 知识蒸馏系统搭建手册(1).md
+  - COPYS.zip/knowledge-distillation-workflow (v5.3.0)
+  - 知识元分析.zip/INFO-KU
+  - 知识元分析.zip/PNP-KU
+
+# 判定顺序：知识种类优先于对象种类（手册 §4.2）
+decision_order:
+  - term
+  - concept
+  - procedure
+  - event
+  - family
+  - institution
+  - political_entity
+  - civilization
+  - culture
+  - place
+  - building
+  - work
+  - publication
+  - archive
+  - person
+
+# 认识论角色（手册 §4.4）
+buildable_roles: [subject, actor, context, source_document]
+non_buildable_roles: [mention_only, subject_matter, apparatus]
+
+# 准入四问（手册 §4.5）
+admission_questions:
+  - assertion: 来源是否作出超出「名字」的陈述
+  - endpoint: 是否某条正式关系不可替代的端点
+  - distinguishability: 与既有知识元是否可明确区分
+  - role: 角色是否属于可建卡角色（硬闸门）
+admission_outcomes: [admit, pending, reject]
+
+types:
+
+  # ---------- L1 核心八类：字段级定义齐备 ----------
+  person:
+    layer: L1
+    label_zh: 人物
+    test: 可指认到单个自然人，且来源有实质陈述
+    source: 手册§4.1
+    sub_types: [designer, scholar, artist, engineer, architect, philosopher, explorer, other]
+    naming: "<firstname-lastname>.md"
+    field_count_infoku: 21
+    core_fields: [name_original, aliases, birth_death, birthplace, deathplace, nationality,
+                  occupation, period, domain, education, associated_institutions,
+                  contribution_scope, major_contributions, representative_works,
+                  key_publications, education_and_associations, awards, influenced_by,
+                  influences, family, research_boundary]
+    pnp_groups: [姓名, 称号与头衔, 基本信息, 身份, 亲缘, 家族归属, 教育与师承,
+                 职业与生平履历, 作品, 评价与研究]
+
+  institution:
+    layer: L1
+    label_zh: 机构
+    test: 成员资格由章程／职务／加入程序决定，不行使公共权力
+    source: 手册§4.1
+    sub_types: [museum, library, archive, school, university, publisher, newspaper,
+                research_institute, government_agency, other]
+    naming: "<english-name-dashed>.md"
+    field_count_infoku: 19
+    core_fields: [official_name, name_zh, institution_type, parent_institution, location,
+                  active_period, founding_year, functions, collections,
+                  representative_holdings, catalogue_identifiers, publishing_roles,
+                  access_conditions, digital_access, associated_persons, associated_works,
+                  preservation_role, geographic_boundary, academic_significance]
+
+  place:
+    layer: L1
+    label_zh: 地点
+    test: 可说「在……之内」
+    source: 手册§4.1
+    sub_types: [archaeological_site, design_institution, city, geographical_region, museum, school]
+    naming: "<english-place-name-dashed>.md"
+    field_count_infoku: 16
+    core_fields: [modern_name, historical_names, place_type, country, coordinates,
+                  spatial_scope, administrative_context, subregions, historical_context,
+                  period_active, related_events, associated_persons, associated_works,
+                  data_context, map_boundary, academic_significance]
+    note: PNP-KU 将 building 作为 place 的子类
+
+  work:
+    layer: L1
+    label_zh: 作品
+    test: 被制作、可移动、可观看／触摸
+    source: 手册§4.1
+    naming: "<work-title-dashed>-<year>.md"
+    field_count_infoku: 22
+    core_fields: [title_original, aliases, creator, commissioner, date, year,
+                  material_medium, dimensions, mass, format, collection,
+                  current_location, image_assets, visual_features, encoding,
+                  depicted_subject, intended_audience, cultural_context,
+                  design_analysis, academic_significance, critiques, instance_boundary]
+    body_special: "## 核心内容 用粗体键值对列表，不用 yaml code block（workflow taxonomy）"
+
+  publication:
+    layer: L1
+    label_zh: 出版物
+    test: 经刊行、具书目身份
+    source: 手册§4.1
+    sub_types: [monograph, journal_article, manifesto, report, textbook, edited_volume]
+    naming: "<title-dashed>.md"
+    field_count_infoku: 26
+    core_fields: [publication_type, title_original, author, editor, publisher,
+                  publication_place, publication_year, edition, language, volume_issue,
+                  pages, doi, isbn, worldcat, archive_url, contents, core_arguments,
+                  methodology, key_concepts_introduced, impact, citation_count,
+                  related_ku, chicago_citation, apa_citation, bibliographic_boundary,
+                  chapter_contributor]
+    conflict: PNP-KU 无此类，已刊文献归入 archive
+
+  term:
+    layer: L1
+    label_zh: 术语
+    test: 可下定义，指向一个具体词
+    source: 手册§4.1
+    sub_types: [concept_name, design_principle, theoretical_framework, methodology, classification, other]
+    naming: "<english-term-dashed>.md"
+    field_count_infoku: 21
+    core_fields: [term_original, term_original_language, term_zh, academic_translation_status,
+                  definition, scope_note, domain, characteristics, proposed_by, proposed_period,
+                  broader_terms, narrower_terms, related_terms, distinctions, examples,
+                  applications, theoretical_lineage, critiques, historical_context,
+                  reading_method, source_interpretation]
+    conflict: 手册单列「观念」；PNP-KU 合并概念与术语；workflow 废弃 concept
+
+  procedure:
+    layer: L1
+    label_zh: 工序／规程
+    test: 可重复、有角色与步骤
+    source: 手册§4.1
+    sub_types: [manufacturing, design_method, process, workflow, analytical_method, other]
+    naming: "<english-gerund-dashed>.md"
+    field_count_infoku: 19
+    core_fields: [action_name, name_en, term_zh, period_developed, developed_by, inputs,
+                  materials_used, process_steps, step_attribution, outputs,
+                  operating_mechanism, constraints, quality_checks, roles, example_works,
+                  predecessor_procedures, successor_procedures, historical_context, significance]
+    aliases: {steps: process_steps, predecessor_techniques: predecessor_procedures,
+              successor_techniques: successor_procedures}
+
+  event:
+    layer: L1
+    label_zh: 事件
+    test: 一次性、有起止时间与参与者
+    source: 手册§4.1
+    sub_types: [historical_occurrence, movement, exhibition, discovery, experiment, other]
+    naming: "<event-description-dashed>.md"
+    field_count_infoku: 17
+    core_fields: [event_original, date_range, location, participants, participant_roles,
+                  cause, process, key_dates, inputs, associated_works,
+                  associated_publications, outputs, result, outcome_boundary,
+                  source_basis, causation_boundary, academic_significance]
+    aliases: {date: date_range, key_participants: participants, outcome: result}
+
+  # ---------- L2 扩展两类：PNP-KU + 手册有字段级定义 ----------
+  family:
+    layer: L2
+    label_zh: 家族
+    test: 成员资格由血缘／婚姻／收养决定
+    source: 手册§4.1 + PNP-KU/02
+    field_groups:
+      名称: [中文规范名, 英文规范名, 原语名, 别名, 历史名称条目]
+      基本信息: [家族／支系性质, 起源地点, 最早有据活动时间, 终止时间, 主要活动地域]
+      起源与支系: [起源叙述及性质, 上属家族, 支系]
+      成员: [人物, 成员角色, 所属支系, 活动时期, 归属依据]
+      联姻: [时间, 婚姻双方人物, 相关家族／支系, 证据]
+      称号与继承: [称号, 实际持有人, 适用时期, 继承前后对象, 继承方式, 证据]
+      赞助活动: [时间, 行动者, 受助者／受托者, 作品或项目, 行为, 地点, 证据]
+      财产与收藏: [宅邸, 地产, 作品／收藏, 所有权变迁, 管理与存放]
+      家族沿革: [迁徙, 分支, 继承]
+      评价与研究: [依通用格式]
+    boundary: 不预设始祖、完整族谱或世代连续性；同姓不证明同族，联姻不合并两个家族
+
+  archive:
+    layer: L2
+    label_zh: 档案／文献
+    test: 未刊、文献形态
+    source: 手册§4.1 + PNP-KU/06
+    scope_note: PNP-KU 含档案与学术文献，未出版不妨碍登记
+    field_groups:
+      题名: [中文题名, 英文题名, 原题名, 别题, 原题／自拟题性质]
+      基本信息: [文献类型, 语言, 载体, 内容摘要, 涉及对象或已有实体引用]
+      责任者: [作者, 编者, 译者, 抄写者]
+      通信对象: [发信人, 收信人, 抄送人]
+      成文: [成文时间, 成文地点, 签署时间, 寄发时间, 寄发地点]
+      版本: [版本名称／版次, 日期, 与其他版本的关系, 对应文献引用, 证据]
+      出版: [出版者, 出版地, 出版年, 期刊名, 卷, 期, 页码, DOI, ISBN]
+      保管: [保管机构, 馆藏／档案系列, 索书号, 卷册, 叶码／页码, 馆藏记录日期]
+      刊录与转引: [刊录／引用文献, 对应版本, 引用位置, 全文／节录／转述性质, 证据]
+      相关研究: [依通用格式]
+    boundary: 原件、抄本、刊本、转引分清；读刊引不等于读手稿
+    conflict: PNP-KU 含已刊学术文献，与手册「未刊」口径不同
+
+  # ---------- L3 声明层：仅手册声明，字段未提供 ----------
+  political_entity:
+    layer: L3
+    label_zh: 政治主体
+    test: 可立法／征税／司法／外交／行政强制
+    source: 手册§4.1
+    core_fields: null
+    status: pending_boundary_review
+
+  civilization:
+    layer: L3
+    label_zh: 文明
+    test: 已进入国家阶段的最大社会文化单位
+    source: 手册§4.1
+    core_fields: null
+    status: pending_boundary_review
+
+  culture:
+    layer: L3
+    label_zh: 文化
+    test: 弥散共享的实践／形态／传统／运动，无固定组织边界
+    source: 手册§4.1
+    core_fields: null
+    status: pending_boundary_review
+
+  building:
+    layer: L3
+    label_zh: 建筑
+    test: 被建造、不可移动、可进入
+    source: 手册§4.1
+    core_fields: null
+    status: pending_boundary_review
+    merged_as: place.building (PNP-KU)
+
+  concept:
+    layer: L3
+    label_zh: 观念
+    test: 需一个以上术语才能说清的思想整体
+    source: 手册§4.1
+    field_count_infoku: 18
+    core_fields_partial: [内涵主张, 构成术语, 语境, 演变, 影响]
+    status: pending_boundary_review
+    merged_as: term (PNP-KU) / deprecated->term|claim (workflow)
+
+# 非知识元（三份文档一致排除）
+non_ku:
+  claim: 断言与证据层，不是知识元类型
+  structure_nodes: [domain, dimension, theme, topic, cluster]
+
+# 元数据字段三套口径（冲突见契约 §6.4）
+metadata_schemas:
+  handbook_14:
+    required: [title, name_en, type, sources, created, updated]
+    optional: [aliases, sub_type, status, conflicts, links, location]
+    derived: [evidence_status, confidence]
+    hard_rule: 任何类型不得新增元数据字段
+  workflow_12:
+    required: [title, name_en, type, sources, created, updated, confidence, consensus,
+               source_count, last_verified, review_due, version]
+    recommended: [sub_type, tags, evidence_status]
+    conditional: [verification_level]
+    optional: [disambiguation, doc_id, name_original, language_original, script_original,
+               name_latinized, name_ascii, name_zh, aliases, authority_sources,
+               translation_status, translation_note, verification_methods, primary_domain,
+               secondary_domains, primary_dimension, secondary_dimensions, primary_theme,
+               secondary_themes, role_in_theme, topic_memberships, hierarchy_scope_note,
+               relations, weak_associations, related, conflicts]
+  pnp_minimal:
+    required: [title, name_en, type, evidence_status, sources, created, updated]
+    sources_subfields: [citation, location, sentence_summary, original_quotes, evidence_ref]
+
+# 正文结构三套口径（契约 §7）
+body_structures:
+  handbook: [描述, 知识主体, 来源语境, 评价与争议, 关系]
+  infoku: [描述／定义, 核心内容, 外部补足, 历史意义, 比较与研究问题,
+           在层级体系中的位置, 相关知识元, 验证状态, 验证历史, 参考文献]
+  内容: [描述, 名称, 基本信息, 按类型条目组, 本章相关内容]
+  关系与证据: [身份与外部链接, 关系记录]
+
+shared_rules:
+  - 关系不进内容字段，只在关系区
+  - 无支撑字段整段不出现，不写「待补」「None」
+  - 未知值三选一：未核 / 未载 / 不适用
+  - 日期 ISO 或明确精度；禁止只有年份补成 1 月 1 日
+  - 中文优先；代码/路径/字段名/标准名称保留英文

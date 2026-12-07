@@ -1,0 +1,48 @@
+---
+title: "佩鲁吉娜可可海报"
+name_en: Perugina cocoa poster
+type: work
+sub_type: work
+sources:
+  - citation: "《世界设计史》第33章《非洲》，欧洲广告非洲形象"
+    location: "full.md L423"
+    evidence_ref:
+      doc_id: "第33章 非洲(1900—1945)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第33章非洲/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: located_at
+    target: ../places/italy.md
+    target_type: places
+    note: "意大利"
+    evidence_ref: "L423"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 意大利艺术家塞内加设计，非洲妇女形象常裸露胸部。
+
+**English:** Italian cocoa poster with bare-breasted woman.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「欧洲广告非洲形象」，full.md L423。
+
+## 关系
+
+- `located_at` → `italy`（L423）

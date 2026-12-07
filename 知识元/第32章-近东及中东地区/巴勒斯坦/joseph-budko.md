@@ -1,0 +1,49 @@
+---
+title: "约瑟夫·布德科"
+name_en: Joseph Budko
+type: person
+sub_type: person
+sources:
+  - citation: "《世界设计史》第32章《近东及中东地区》，巴勒斯坦"
+    location: "full.md L421"
+    evidence_ref:
+      doc_id: "第32章 近东及中东地区(1900—1939)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第32章 近东及中东地区/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: member_of
+    target: ../institutions/new-bezalel.md
+    target_type: institutions
+    note: "新贝扎雷"
+    evidence_ref: "L421"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 新贝扎雷第一任主管德国艺术家，曾参加木板印刷复兴，将犹太传统融入现代艺术技巧促进犹太书本插图向现代媒介转化（1880—1940）。
+
+**English:** First director of New Bezalel.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+| 生卒 | 1880—1940 | L421 |
+
+## 来源语境
+
+- 本节「巴勒斯坦」，full.md L421。
+
+## 关系
+
+- `member_of` → `new-bezalel`（L421）

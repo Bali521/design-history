@@ -1,0 +1,36 @@
+---
+title: "奥林匹克号"
+name_en: Olympic
+type: work
+sub_type: work
+sources:
+  - citation: "《世界设计史》第17章《欧美现代设计》，适用性"
+    location: "full.md L348"
+    evidence_ref:
+      doc_id: "第17章 欧美现代设计"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史I_章节切分/第17章 欧美现代设计/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+---
+
+## 描述
+
+**中文：** 白星公司1911年首航的轮船，当时世界上最豪华的轮船。
+
+**English:** White Star liner Olympic, first sailed 1911.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+| 首航 | 1911年 | L348 |
+
+## 来源语境
+
+- 本节「适用性」，full.md L348。

@@ -1,0 +1,49 @@
+---
+title: "皮埃尔·纳雷"
+name_en: Pierre Jeanneret
+type: person
+sub_type: person
+sources:
+  - citation: "《世界设计史》第22章《法国》，艺术家-装饰家协会"
+    location: "full.md L114"
+    evidence_ref:
+      doc_id: "第22章 法国(1918—1939)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第22章法国/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: associated_person
+    target: ../persons/le-corbusier.md
+    target_type: persons
+    note: "勒·柯布西耶"
+    evidence_ref: "L114"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 与勒·柯布西耶和贝里安共同工作的设计师，为索耐特公司钢管家具目录设计座椅和躺椅。
+
+**English:** Designer working with Le Corbusier and Perriand on Thonet tubular steel catalogue pieces.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+| 身份 | 设计师 | L114 |
+
+## 来源语境
+
+- 本节「艺术家-装饰家协会」，full.md L114。
+
+## 关系
+
+- `associated_person` → `le-corbusier`（L114）

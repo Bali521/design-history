@@ -1,0 +1,48 @@
+---
+title: "联合理论"
+name_en: Unizm
+type: term
+sub_type: term
+sources:
+  - citation: "《世界设计史》第25章《中欧和东欧》，波兰"
+    location: "full.md L311"
+    evidence_ref:
+      doc_id: "第25章 中欧和东欧(1900—1939)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第25章中欧和东欧/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: creator_of
+    target: ../persons/henryk-stazewski.md
+    target_type: persons
+    note: "亨瑞克·斯塔夫斯基"
+    evidence_ref: "L311"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 斯塔夫斯基的理论，将艺术定义为可以影响生活的自主实践活动。
+
+**English:** Stażewski’s theory of autonomous art affecting life.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「波兰」，full.md L311。
+
+## 关系
+
+- `creator_of` → `henryk-stazewski`（L311）

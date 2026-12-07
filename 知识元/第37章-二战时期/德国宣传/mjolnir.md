@@ -1,0 +1,48 @@
+---
+title: "迈克尔尼尔"
+name_en: Mjolnir
+type: person
+sub_type: person
+sources:
+  - citation: "《世界设计史》第37章《二战时期》，德国宣传"
+    location: "full.md L572"
+    evidence_ref:
+      doc_id: "第37章 二战时期(1939—1945)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第37章二战时期/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: same_as
+    target: ../persons/hans-schweitzer.md
+    target_type: persons
+    note: "汉斯·施伟策"
+    evidence_ref: "L572"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 汉斯·施伟策笔名，日耳曼神话雷神之锤，粗犷图形风格假设布尔什维克占领恐怖创造犹太人刻板印象。
+
+**English:** Pen name of Nazi artist Schweitzer.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「德国宣传」，full.md L572。
+
+## 关系
+
+- `same_as` → `hans-schweitzer`（L572）

@@ -1,0 +1,48 @@
+---
+title: "单把犁"
+name_en: Single-handled plough
+type: work
+sub_type: work
+sources:
+  - citation: "《世界设计史》第29章《拉丁美洲：古巴、墨西哥和巴西》，墨西哥农业设备"
+    location: "full.md L201"
+    evidence_ref:
+      doc_id: "第29章 拉丁美洲：古巴、墨西哥和巴西(1900—1939)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第29章 拉丁美洲：古巴、墨西哥和巴西/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: located_at
+    target: ../places/mexico.md
+    target_type: places
+    note: "墨西哥"
+    evidence_ref: "L201"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 农民把犁钩在牛角上靠推力工作的传统农具，美国农具公司专为出口制造，一直畅销到20世纪。
+
+**English:** Traditional plough exported by US firms.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「墨西哥农业设备」，full.md L201。
+
+## 关系
+
+- `located_at` → `mexico`（L201）

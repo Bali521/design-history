@@ -1,0 +1,48 @@
+---
+title: "萨奇·马弗恩迪克瓦"
+name_en: Saki Mafundikwa
+type: person
+sub_type: person
+sources:
+  - citation: "《世界设计史》第33章《非洲》，脚本和音节"
+    location: "full.md L312"
+    evidence_ref:
+      doc_id: "第33章 非洲(1900—1945)"
+      source_file: "C:/Users/29590/Desktop/知识库/世界设计史/解析结果/世界设计史II_章节切分/第33章非洲/full.md"
+created: 2026-12-07
+updated: 2026-12-07
+confidence: high
+consensus: established
+source_count: 1
+last_verified: 2026-12-07
+version: 1
+evidence_status: source_backed
+relations:
+  - relation_type: author_of
+    target: ../publications/afrikan-alphabets.md
+    target_type: publications
+    note: "《非洲字母表》"
+    evidence_ref: "L312"
+    confidence: high
+    relation_source: explicit
+    review_status: evidence_backed_relation
+---
+
+## 描述
+
+**中文：** 描绘一些非洲音节表，著《非洲字母表：非洲的书写历史》开创性著作，作者关于非洲书法和音节信息几乎完全依赖此书。
+
+**English:** Author of a pioneering history of African writing.
+
+## 知识主体
+
+| 字段 | 值 | 证据 |
+|---|---|---|
+
+## 来源语境
+
+- 本节「脚本和音节」，full.md L312。
+
+## 关系
+
+- `author_of` → `afrikan-alphabets`（L312）

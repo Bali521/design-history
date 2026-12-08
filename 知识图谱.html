@@ -259,18 +259,21 @@ function fitBBox(){
 function rebuildScene(){
   gn.innerHTML='';gl.innerHTML='';ns={};ls=[];camTween=null;
   activeNodes=DATA.nodes.filter(visible);
-  /* 章节/小节层：规整网格，按原书顺序从左到右、从上到下逐行排列，不围圈 */
-  const grid=(A,gapX,gapY,fixedCols)=>{
-    const C=fixedCols||Math.max(1,Math.ceil(Math.sqrt(A.length*1.5)));
+  /* 章节/小节层：星图式不规则散布，按原书顺序蛇形推进（相邻编号物理相邻），叠加确定性抖动打破网格感 */
+  const scatter=(A,gapX,gapY,fixedCols)=>{
+    const C=fixedCols||Math.max(1,Math.ceil(Math.sqrt(A.length*1.4)));
     const rows=Math.max(1,Math.ceil(A.length/C));
+    const jit=(i,s)=>{const v=Math.sin((i+1)*12.9898+s*78.233)*43758.5453;return (v-Math.floor(v))*2-1;};
     A.forEach((n,i)=>{
-      n.gx=((i%C)-(C-1)/2)*gapX;
-      n.gy=(Math.floor(i/C)-(rows-1)/2)*gapY;
+      const row=Math.floor(i/C),k=i%C;
+      const col=(row%2===0)?k:(C-1-k);
+      n.gx=(col-(C-1)/2)*gapX+jit(i,1)*gapX*0.34;
+      n.gy=(row-(rows-1)/2)*gapY+jit(i,2)*gapY*0.34;
     });
   };
   if(state.view==='overview'||state.view==='chapter'){
     const big=state.view==='overview';
-    grid(activeNodes,big?152:142,big?118:104,big?7:0);
+    scatter(activeNodes,big?160:150,big?132:120,big?7:0);
     activeNodes.forEach(n=>{
       if(n._layout!==state.view+state.ch){n.x=n.gx;n.y=n.gy;n._layout=state.view+state.ch;}
       n.vx=0;n.vy=0;

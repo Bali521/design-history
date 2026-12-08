@@ -91,11 +91,57 @@ canvas#c3d.grabbing{cursor:grabbing}
 #c3d{z-index:1}
 @keyframes nebula-drift{from{transform:translate(-2%,1%) rotate(-6deg)}to{transform:translate(3%,-2%) rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){#stage:after{animation:none}}
+</style><style>
+.panel .desc,.panel .src,.panel .rel,.panel .badge{background:#1b2039;border-color:#404667}
+.panel .desc,.panel .who{color:#e9ebff}
+.panel .src,.panel .note,.panel .meta,.panel .arrow{color:#aebada}
+.panel .pred,.panel .kv{color:#c4b8f1}
+.panel .rel:hover{background:#343150;border-color:#8d80bb}
+.panel{scrollbar-color:#525875 transparent}
+.panel::-webkit-scrollbar-thumb{background:#525875}
+</style><style>
+.layout{grid-template-columns:clamp(210px,18vw,282px) minmax(0,1fr) clamp(235px,21vw,330px);background:#090d17}
+.left,.panel{padding:22px 19px;background:linear-gradient(160deg,#191e2c,#101522 55%);border:0}
+.left{border-right:1px solid #ccd9ef26}.panel{border-left:1px solid #ccd9ef26}
+.left h1{font-size:18px;letter-spacing:.055em;padding-bottom:15px;border-bottom:1px solid #ccd9ef26}
+.item{padding:10px 7px;border-bottom:1px solid #ccd9ef15}.item .t{font-size:13px}.item .s{margin-top:4px}
+#stage{background:radial-gradient(ellipse at 66% 37%,#5b41694d,transparent 43%),radial-gradient(ellipse at 38% 61%,#345e754a,transparent 47%),#090d18}
+.viewtag{top:22px;left:22px;max-width:calc(100% - 44px);font-size:clamp(14px,1.3vw,20px);font-weight:600;color:#edf2fb;letter-spacing:.035em;background:none;border:0;padding:0;border-radius:0}
+.stat{top:55px;left:22px;right:auto;color:#abbaCE}.stat b{color:#e6eaf6}
+.ctrl{top:auto;right:auto;left:50%;bottom:40px;transform:translateX(-50%);gap:4px;white-space:nowrap;border:1px solid #ced9f13b;border-radius:7px;padding:5px;background:#111725ee}
+.ctrl button{height:30px;border-color:transparent;background:transparent;color:#c4d0e2}.ctrl button.on{background:#31394c;border-color:#9aa9c066;color:#fff}
+.hintbar{max-width:calc(100% - 105px);font-size:10px}.panel h2{font-size:19px;padding-bottom:13px;border-bottom:1px solid #ccd9ef29}.panel .kv{font-size:11px;letter-spacing:.08em;margin-top:20px}.panel .desc,.panel .rel,.panel .src{background:#181e2c;border-color:#cad6e526;padding:11px}.panel .desc{font-size:13px;line-height:1.85}.panel .rel .who{font-size:13px}
+@media(max-width:850px){html,body{overflow:auto}.layout{height:auto;grid-template-columns:minmax(175px,30%) minmax(0,1fr)}.left,#stage{height:70vh}.panel{grid-column:1/-1;height:auto;min-height:30vh}.hintbar,.axis{display:none}.ctrl{bottom:12px}}
+@media(max-width:560px){.layout{display:flex;flex-direction:column}#stage{order:-1;height:55vh;min-height:290px}.left{height:38vh}.stat{font-size:10px}}
+</style><style>
+#path{position:absolute;z-index:4;top:12px;left:22px;right:16px;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#d6e2ef;font-size:12px}
+#path>*{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#path button{font:inherit;border:0;background:#182131;color:#d0ddec;border-radius:4px;padding:4px 7px;cursor:pointer}
+#path button:hover{background:#39425a;color:white}
+#path>*+*:before{content:'› ';color:#8799b1}
+.viewtag{top:47px}.stat{top:79px}.item.on{border-color:#bacbde;background:#30394b}
+</style><style>
+body,.layout{background:#090c0f;color:#edf0f2}
+.layout{position:relative}
+#stage{background:transparent}
+.layout:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 47% 28% at 47% 54%,transparent 34%,#8397ac14 54%,#bcc6d23b 75%,#97a4b42b 87%,transparent 112%),radial-gradient(ellipse at 60% 28%,#6573842a,transparent 50%);transform:skewY(-5deg);filter:blur(14px)}
+#stage:after{opacity:.22;filter:grayscale(.85) blur(18px)}
+.left,.panel{position:relative;background:linear-gradient(130deg,#151b20de,#0c1015ee);border:1px solid #b9c6d522;scrollbar-color:#535d66 transparent}
+.mast{display:flex;align-items:center;justify-content:space-between;position:relative;padding:0 2vw;border-bottom:1px solid #b9c6d524;background:#090c0fe8;color:#ebeff4}
+.mast strong{font:500 clamp(17px,1.6vw,25px)/1.4 Georgia,"Microsoft YaHei",serif;letter-spacing:.09em}
+.mast strong:before{content:"◉";color:#e5edf7;margin-right:13px;text-shadow:0 0 14px #cee1ff}
+.mast nav{display:flex;gap:6px}.mast button,.ctrl button{color:#d5dce2;background:#11171b;border:1px solid #aebaca30;border-radius:3px;padding:7px 12px;cursor:pointer}
+.mast button:hover,.ctrl button:hover{background:#283036}.ctrl button.on{background:#344047;border-color:#aebaca75}
+.left h1{font:500 15px/1.5 inherit;color:#ccd5dc}.panel h2{font-size:22px;color:#f2f4f6}
+.panel .desc,.panel .src,.panel .rel,.panel .badge,.left select,.left input[type=search]{background:#141a20;border-color:#b5c0ca30;color:#dae0e7}
+#path button,.item.on{background:#232a30;color:#eff4f6}.item.on{border-color:#adb7bf}
+@media(min-width:851px){.layout{grid-template-columns:clamp(200px,17vw,285px) minmax(0,1fr) clamp(245px,21vw,366px);grid-template-rows:74px minmax(0,1fr);gap:16px;padding:0 1.5vw 22px;overflow:hidden}.mast{grid-column:1/-1;margin:0 -1.5vw}.left,.panel,#stage{height:100%;min-height:0}.left,.panel{padding:18px 14px}.ctrl{left:12px;right:12px;transform:none;justify-content:center;bottom:34px;background:#10161bed}.ctrl button:first-child{margin-right:auto}.ctrl button:last-child{margin-left:auto}}
+@media(max-width:850px){.mast{grid-column:1/-1;min-height:56px;order:-2}.mast button{padding:5px;font-size:11px}}
 </style></head>
 <body>
-<div class="layout">
+<div class="layout"><header class="mast"><strong>世界设计史 · 知识星云</strong><nav aria-label="快捷导航"><button onclick="backToOverview()">星云总览</button><button onclick="document.getElementById('q').focus()">知识搜索</button></nav></header>
 <aside class="left">
-  <h1>世界设计史 · 蒸馏</h1>
+  <h1>章节导航</h1>
   <input id="q" type="search" placeholder="楔形文字、奥杜韦砍斫器、走出非洲">
   <label>章节</label><select id="f-ch"><option value="">全部已提取章节</option></select>
   <label>小节</label><select id="f-sec"><option value="">全部小节</option></select>
@@ -106,7 +152,7 @@ canvas#c3d.grabbing{cursor:grabbing}
 </aside>
 <div id="stage">
   <canvas id="c3d"></canvas>
-  <div class="stat"><b>13213</b> 条知识元 · <b>13597</b> 条关系 · <b>8</b> 种类型 · <b>37</b> / 37 章</div>
+  <nav id="path" aria-label="当前位置"></nav><div class="stat"><b>13213</b> 条知识元 · <b>13597</b> 条关系 · <b>8</b> 种类型 · <b>37</b> / 37 章</div>
   <div class="viewtag" id="viewtag">全书概览 · 37 个章节</div>
   <div class="ctrl">
     <button id="btn-overview" class="wide on" title="回到全书章节概览">总览</button>
@@ -143,7 +189,10 @@ function hexMix(hex,white,t){const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&
   const f=v=>Math.round(white?v+(255-v)*t:v*(1-t)).toString(16).padStart(2,'0');
   return '#'+f(r)+f(g)+f(b);}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let neighbors=new Set();
 function visible(n){
+  if(selected)return neighbors.has(n.id);
+  if(selectedRel)return n.id===selectedRel.source||n.id===selectedRel.target;
   if(state.view==='overview')return !!n.isChapter;
   if(state.view==='chapter')return !!n.isSectionGroup&&String(n.chapter)===state.ch;
   if(n.isChapter||n.isSectionGroup)return false;
@@ -185,7 +234,18 @@ function refreshOptions(){
   fillSelect(ftype,'全部类型',typeVals.map(t=>({label:TY[t]||t,value:t})),state.type);
   state.sec=fsec.value;state.type=ftype.value;
 }
-function renderList(){
+function renderPath(){
+  const nav=document.getElementById('path');nav.replaceChildren();
+  function part(label,action){
+    const el=document.createElement(action?'button':'span');el.textContent=label;el.title=label;
+    if(action)el.onclick=action;nav.append(el);
+  }
+  part('全书',state.view==='overview'?null:backToOverview);
+  if(state.ch)part(byId['ch:'+state.ch]?.title||('第'+state.ch+'章'),state.view==='chapter'?null:()=>enterChapter(state.ch));
+  if(state.view==='detail')part(state.sec||(state.q?'搜索结果':'知识元'),selected||selectedRel?resetPanel:null);
+  if(selected||selectedRel)part(selected?.title||selectedRel.pred);
+}
+function renderList(){renderPath();
   const arr=DATA.nodes.filter(visible).sort((a,b)=>(a.order||0)-(b.order||0));
   document.getElementById('count').textContent=state.view==='overview'
     ?('章节概览 '+arr.length+' / '+chNodes.length+' 章 · 点章节展开')
@@ -198,6 +258,8 @@ function renderList(){
   else if(state.q)vt.textContent='搜索「'+state.q+'」· '+arr.length+' 条结果';
   else if(state.ch){const cn=byId['ch:'+state.ch];vt.textContent=(cn?cn.title:('第'+state.ch+'章'))+(state.type?' · '+(TY[state.type]||state.type):'')+' · '+arr.length+' 条知识元';}
   else vt.textContent='全部知识元 · '+arr.length+' 条';
+  if(selected)vt.textContent='关系聚焦 · '+(arr.length-1)+' 个直接关联知识元';
+  if(selectedRel)vt.textContent='关系 · '+selectedRel.pred;
   const box=document.getElementById('list');box.innerHTML='';
   arr.forEach(n=>{
     const d=document.createElement('div');d.className='item'+(selected&&selected.id===n.id?' on':'');
@@ -214,7 +276,7 @@ function renderList(){
     box.appendChild(d);
   });
 }
-function changed(refresh){if(refresh!==false)refreshOptions();renderList();rebuildScene();}
+function changed(refresh){if(selected||selectedRel)resetPanel();if(refresh!==false)refreshOptions();renderList();rebuildScene();}
 const btnOverview=document.getElementById('btn-overview');
 document.getElementById('q').addEventListener('input',e=>{
   state.q=e.target.value.trim().toLowerCase();
@@ -240,12 +302,11 @@ function layout3D(A,mode){
     const RAD=mode==='overview'?260:170;
     const key=mode+state.ch;
     A.forEach((n,i)=>{
-      const v=N===1?.5:i/(N-1);
-      const phi=Math.acos(1-2*v),theta=i*GOLD;
-      n.gx=RAD*Math.sin(phi)*Math.cos(theta);
-      n.gy=RAD*Math.cos(phi);
-      n.gz=RAD*Math.sin(phi)*Math.sin(theta);
-      if(n._layout!==key){n.x=n.gx;n.y=n.gy;n.z=n.gz;n._layout=key;}
+      const theta=i*GOLD;
+      const orbit=N===1?0:RAD*(.54+.46*Math.sqrt((i+.5)/N));
+      n.gx=orbit*Math.cos(theta);
+      n.gz=orbit*Math.sin(theta);
+      n.gy=orbit*.18*Math.cos(theta+.8)+RAD*.11*Math.sin(i*2.1);      if(n._layout!==key){n.x=n.gx;n.y=n.gy;n.z=n.gz;n._layout=key;}
       n.vx=n.vy=n.vz=0;
     });
     return RAD;
@@ -256,7 +317,7 @@ function layout3D(A,mode){
     A.forEach((n,i)=>{
       const rr=SP*Math.sqrt(i+.6),ang=i*GOLD;
       n.gx=Math.cos(ang)*rr;n.gz=Math.sin(ang)*rr;
-      n.gy=Math.sin(i*.62)*14+Math.cos(i*.31)*8;
+      n.gy=rr*.18*Math.cos(ang+.8)+Math.sin(i*.62)*14;
       maxR=Math.max(maxR,rr);
       if(n._layout!==key){n.x=n.gx;n.y=n.gy;n.z=n.gz;n._layout=key;}
       n.vx=n.vy=n.vz=0;
@@ -268,7 +329,7 @@ function rebuildScene(){
   activeNodes=DATA.nodes.filter(visible);
   const rad=layout3D(activeNodes,state.view);
   fitZoom=Math.min(stage.clientWidth||900,stage.clientHeight||700)*.42/rad;
-  activeLinks=DATA.links.filter(l=>byId[l.source]&&byId[l.target]&&visible(byId[l.source])&&visible(byId[l.target]));
+  activeLinks=DATA.links.filter(l=>(!selected||l.source===selected.id||l.target===selected.id)&&(!selectedRel||l===selectedRel)&&byId[l.source]&&byId[l.target]&&visible(byId[l.source])&&visible(byId[l.target]));
   ns={};activeNodes.forEach(n=>ns[n.id]=n);
   camTween=null;alpha=1;
 }
@@ -321,6 +382,8 @@ function drawLabel(n,p,r,dim){
   const y0=p.sy+r+3;
   for(let i=0;i<lines.length;i++){
     const yy=y0+i*lh;
+    const width=ctx.measureText(lines[i]).width;
+    ctx.fillStyle="rgba(8,13,17,.82)";ctx.fillRect(p.sx-width/2-3,yy-1,width+6,lh);
     ctx.strokeText(lines[i],p.sx,yy);
     ctx.fillStyle=big?'#f2edff':'#d4e4ff';ctx.fillText(lines[i],p.sx,yy);
   }
@@ -368,7 +431,7 @@ function step(){
     const faded=dim&&!near[n.id];
     ctx.globalAlpha=faded?.09:Math.min(1,Math.max(.72,.82+p.depth/(DIST*3)));
     ctx.drawImage(sprite(n.type,n.isChapter,n.isSectionGroup),p.sx-r,p.sy-r,2*r,2*r);
-    if(selected&&selected.id===n.id){ctx.strokeStyle='#0f172a';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p.sx,p.sy,r+2.5,0,7);ctx.stroke();}
+    if(selected&&selected.id===n.id){ctx.strokeStyle='#f2f7ff';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p.sx,p.sy,r+2.5,0,7);ctx.stroke();}
     if(!faded)drawLabel(n,p,r,dim);
   }
   ctx.globalAlpha=1;
@@ -463,7 +526,7 @@ function backToOverview(){
   panel.innerHTML='<h2>全书概览</h2>'+
     '<p class="lead">当前只显示 '+chNodes.length+' 个章节节点（按第 1—'+chNodes.length+' 章顺序分布于三维球面）。拖拽旋转/滚轮缩放查看，点章节 → 看该章小节 → 点小节看知识元 → 点知识元聚焦关系邻居。</p>';
 }
-function resetPanel(){selected=null;selectedRel=null;alpha=Math.max(alpha,.15);
+function resetPanel(){selected=null;selectedRel=null;rebuildScene();tweenPan(0,0);alpha=Math.max(alpha,.15);
   panel.innerHTML='<h2>选择一个知识元</h2><p class="lead">点击三维星图节点或连线、或左侧列表，查看蒸馏摘要、出处和关系方向。</p>';renderList();}
 function focusNode(n){
   if(n.isChapter){enterChapter(n.chapter);return;}
@@ -474,8 +537,10 @@ function focusNode(n){
 }
 function bindRelLinks(){panel.querySelectorAll('.rel[data-to]').forEach(el=>el.addEventListener('click',()=>{const t=byId[el.dataset.to];if(t)focusNode(t);}));}
 function select(n){
-  selected=n;selectedRel=null;alpha=Math.max(alpha,.2);renderList();
+  selected=n;selectedRel=null;
   const outs=DATA.links.filter(l=>l.source===n.id),ins=DATA.links.filter(l=>l.target===n.id);
+  neighbors=new Set([n.id,...outs.map(l=>l.target),...ins.map(l=>l.source)]);
+  rebuildScene();renderList();
   let rh='';for(const l of outs)rh+=rb(l,'→',l.target);for(const l of ins)rh+=rb(l,'←',l.source);
   panel.innerHTML='<h2>'+esc(n.title)+'</h2>'+
    '<div class="badges"><span class="badge"><span class="dot" style="background:'+(COLORS[n.type]||COLORS.other)+'"></span>'+(TY[n.type]||n.type)+'</span>'+
@@ -488,7 +553,7 @@ function select(n){
   bindRelLinks();panel.scrollTop=0;
 }
 function showRelation(l){
-  selected=null;selectedRel=l;alpha=Math.max(alpha,.2);renderList();
+  selected=null;selectedRel=l;rebuildScene();renderList();
   const s=byId[l.source],t=byId[l.target];
   panel.innerHTML='<h2>关系 · '+esc(l.pred)+'</h2>'+
    '<div class="rel" data-to="'+esc(l.source)+'"><span class="pred">起点</span><span class="arrow">·</span><span class="who">'+esc(s?s.title:l.source)+'</span></div>'+

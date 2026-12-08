@@ -352,9 +352,9 @@ function sprite(type,isChapter,isSection){
   if(spriteCache[key])return spriteCache[key];
   const c=document.createElement('canvas');c.width=c.height=64;
   const g=c.getContext('2d');
-  const col=isChapter?'#aba0ff':(COLORS[type]||COLORS.other);
-  const grad=g.createRadialGradient(22,18,2,32,32,30);
-  grad.addColorStop(0,hexMix(col,true,.72));grad.addColorStop(.46,col);grad.addColorStop(.72,col+'88');grad.addColorStop(1,col+'00');
+  const col=isChapter?'#c2cbdc':(COLORS[type]||COLORS.other);
+  const grad=g.createRadialGradient(31,30,0,32,32,30);
+  grad.addColorStop(0,hexMix(col,true,.85));grad.addColorStop(.22,hexMix(col,true,.5));grad.addColorStop(.49,col+'aa');grad.addColorStop(.78,col+'38');grad.addColorStop(1,col+'00');
   g.fillStyle=grad;g.beginPath();g.arc(32,32,30,0,7);g.fill();
   spriteCache[key]=c;return c;
 }
@@ -427,7 +427,7 @@ function step(){
   ctx.setLineDash([]);
   proj.sort((a,b)=>a.depth-b.depth);
   for(const p of proj){
-    const n=p.n,r=Math.max(2,R(n)*p.scale);
+    const n=p.n,r=Math.max(2,R(n)*p.scale*(n.isChapter?.52:n.isSectionGroup?.56:.78));
     const faded=dim&&!near[n.id];
     ctx.globalAlpha=faded?.09:Math.min(1,Math.max(.72,.82+p.depth/(DIST*3)));
     ctx.drawImage(sprite(n.type,n.isChapter,n.isSectionGroup),p.sx-r,p.sy-r,2*r,2*r);
